@@ -43,7 +43,7 @@ func WriteMarkdown(w io.Writer, r Report) {
 	if r.Line != nil {
 		fmt.Fprintf(w, "| Your line | %s | %s |\n", r.Line.State, lineDetail(r.Line))
 	}
-	fmt.Fprintf(w, "\nChecked %s from %s by [LinkMedic](https://github.com/eeschimosu/linkmedic).\n\n", r.CheckedAt.Format("2006-01-02 15:04 UTC"), r.Vantage)
+	fmt.Fprintf(w, "\nChecked %s from %s by [LinkMedic](https://github.com/eschimos/linkmedic).\n\n", r.CheckedAt.Format("2006-01-02 15:04 UTC"), r.Vantage)
 }
 
 func lineDetail(l *Line) string {

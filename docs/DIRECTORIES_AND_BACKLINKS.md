@@ -31,7 +31,7 @@ Most directory links carry `nofollow`. They bring readers more than ranking. The
 Topics are the cheapest way to be found. The repository has 8; the limit is 20, in lowercase with hyphens, up to 50 characters each.
 
 ```bash
-gh repo edit eeschimosu/linkmedic \
+gh repo edit eschimos/linkmedic \
   --add-topic ssl-certificates,github-actions,monitoring,uptime-monitoring,unifi,shelly,starlink,network-diagnostics,mcp-server
 ```
 
@@ -68,9 +68,9 @@ I made linkmedicd, an open source (MIT) command that answers "is it the site, or
 
 It follows redirects, reads the certificate chain, spots a missing intermediate, and compares the result with your own connection. It prints text, JSON or Markdown and sets an exit code. The same binary runs as a GitHub Action that fails before a certificate expires. No dependencies outside Go's standard library, no account.
 
-Try it: go run github.com/eeschimosu/linkmedic/daemon/cmd/linkmedicd@main check example.com
+Try it: go run github.com/eschimos/linkmedic/daemon/cmd/linkmedicd@main check example.com
 In the browser: https://linkmedic.iglustar.io/check/
-Code: https://github.com/eeschimosu/linkmedic
+Code: https://github.com/eschimos/linkmedic
 
 It began as a watchdog for modems that freeze but still answer ping, and it still does that.
 
@@ -86,7 +86,7 @@ Sign in with GitHub at `devhunt.org`. Command line and monitoring tools are acce
 | Name | `LinkMedic` |
 | Tagline | `Is it the site, or your line? One command, one answer.` |
 | Website | `https://linkmedic.iglustar.io/check/` |
-| Repository | `https://github.com/eeschimosu/linkmedic` |
+| Repository | `https://github.com/eschimos/linkmedic` |
 | Categories | Command line, monitoring, open source |
 
 **Description**
@@ -124,7 +124,7 @@ It has no account and no telemetry.
 
 ## GitHub Marketplace
 
-The Action already works with `uses: eeschimosu/linkmedic@main`. [Listing it](https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace) needs a tagged release, two-factor sign-in, the developer agreement and a unique name. The name in `action.yml` is "LinkMedic site check". Categories: Monitoring, Continuous integration.
+The Action already works with `uses: eschimos/linkmedic@main`. [Listing it](https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace) needs a tagged release, two-factor sign-in, the developer agreement and a unique name. The name in `action.yml` is "LinkMedic site check". Categories: Monitoring, Continuous integration.
 
 ## Awesome-Sysadmin
 

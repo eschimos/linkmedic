@@ -120,7 +120,7 @@ How to test on macOS:
 Privacy & Hardware Safety:
 - Zero external servers are contacted during offline simulation.
 - Local network permission (iOS) and com.apple.security.network.client (macOS Sandbox) are used solely when a user disables the simulator and enters their own local linkmedicd daemon URL.
-- Source code is public under MIT: https://github.com/eeschimosu/linkmedic
+- Source code is public under MIT: https://github.com/eschimos/linkmedic
 ```
 
 ---

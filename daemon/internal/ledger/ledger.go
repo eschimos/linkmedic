@@ -10,8 +10,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/eeschimosu/linkmedic/daemon/internal/config"
-	"github.com/eeschimosu/linkmedic/daemon/internal/statemachine"
+	"github.com/eschimos/linkmedic/daemon/internal/config"
+	"github.com/eschimos/linkmedic/daemon/internal/statemachine"
 )
 
 // Store manages the append-only outages.jsonl forensic ledger and durable cycles.json sidecar.

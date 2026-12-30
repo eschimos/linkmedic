@@ -35,7 +35,7 @@ When one address will not open, the question is which side is broken. LinkMedic 
 **From your side**, with the same binary as the watchdog. It never touches a smart plug:
 
 ```bash
-go run github.com/eeschimosu/linkmedic/daemon/cmd/linkmedicd@main check example.com
+go run github.com/eschimos/linkmedic/daemon/cmd/linkmedicd@main check example.com
 ```
 
 ```text
@@ -58,7 +58,7 @@ Add `--json` or `--markdown` for other output, `--warn-days 30` to be warned ear
 **On a schedule**, as a GitHub Action:
 
 ```yaml
-- uses: eeschimosu/linkmedic@main
+- uses: eschimos/linkmedic@main
   with:
     urls: |
       https://example.com/

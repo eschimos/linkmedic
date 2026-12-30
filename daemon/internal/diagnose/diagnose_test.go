@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/eeschimosu/linkmedic/daemon/internal/probe"
+	"github.com/eschimos/linkmedic/daemon/internal/probe"
 )
 
 type fakeLine probe.Snapshot

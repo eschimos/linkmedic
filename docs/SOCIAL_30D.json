@@ -1,7 +1,7 @@
 {
   "brand": "LinkMedic",
   "url": "https://linkmedic.iglustar.io",
-  "repository": "https://github.com/eeschimosu/linkmedic",
+  "repository": "https://github.com/eschimos/linkmedic",
   "status": "draft",
   "notes": [
     "Nothing here is scheduled or posted. Eduard approves each item.",
@@ -38,7 +38,7 @@
       "community": "r/selfhosted",
       "title": "LinkMedic: a small Go daemon that notices when a modem is frozen but still answers ping (MIT, no cloud)",
       "check_first": "Read the sidebar while signed in. It overrides this plan.",
-      "copy": "I made this, so take it with the usual salt.\n\nMy modem sits in bridge mode behind my own router. Sometimes it freezes in a way the router can't see: the cable is up, ping and DNS answer, and no new TCP connection opens. The router's failover checks ping, so the backup line never takes over.\n\nlinkmedicd opens a real TLS connection to three providers every minute. After three bad rounds it can switch the modem off and on through a local smart plug (Shelly, Homey, or a TP-Link/Matter bridge).\n\nWhat I cared about most is that it does not make things worse:\n\n- dry run by default, and it works fine without any plug as a logger\n- at least 30 minutes between restarts, 2 hours by default\n- at most 4 restarts a day by default, remembered across daemon restarts\n- it refuses to start if the plug address is your router's address\n\nIt runs as one Go binary or a container, has Prometheus metrics, and needs no account.\n\nThere is also a one-off command that needs no setup and answers \"is it the site or my line?\":\n\ngo run github.com/eeschimosu/linkmedic/daemon/cmd/linkmedicd@main check example.com\n\nCode: https://github.com/eeschimosu/linkmedic\n\nWhich plugs or routers should it support next?",
+      "copy": "I made this, so take it with the usual salt.\n\nMy modem sits in bridge mode behind my own router. Sometimes it freezes in a way the router can't see: the cable is up, ping and DNS answer, and no new TCP connection opens. The router's failover checks ping, so the backup line never takes over.\n\nlinkmedicd opens a real TLS connection to three providers every minute. After three bad rounds it can switch the modem off and on through a local smart plug (Shelly, Homey, or a TP-Link/Matter bridge).\n\nWhat I cared about most is that it does not make things worse:\n\n- dry run by default, and it works fine without any plug as a logger\n- at least 30 minutes between restarts, 2 hours by default\n- at most 4 restarts a day by default, remembered across daemon restarts\n- it refuses to start if the plug address is your router's address\n\nIt runs as one Go binary or a container, has Prometheus metrics, and needs no account.\n\nThere is also a one-off command that needs no setup and answers \"is it the site or my line?\":\n\ngo run github.com/eschimos/linkmedic/daemon/cmd/linkmedicd@main check example.com\n\nCode: https://github.com/eschimos/linkmedic\n\nWhich plugs or routers should it support next?",
       "visual_cue": "None. Text post.",
       "cta": "Which plugs or routers next?"
     },
@@ -67,7 +67,7 @@
       "status": "draft",
       "channel": "linkedin",
       "angle": "Monitoring that checks the wrong thing",
-      "copy": "A backup internet line is only useful if something notices that the first one is broken.\n\nMany routers decide that with ping. Some modems freeze in a way that still answers ping, so the router sees a healthy line and the backup sits there, paid for and unused.\n\nThe fix is dull: test what people actually do. Open a real connection to a few unrelated providers, and only act after several failures in a row.\n\nI built that as a small open source tool. It also keeps a dated log, which helps when the provider says the line looks fine from their side.\n\nhttps://github.com/eeschimosu/linkmedic",
+      "copy": "A backup internet line is only useful if something notices that the first one is broken.\n\nMany routers decide that with ping. Some modems freeze in a way that still answers ping, so the router sees a healthy line and the backup sits there, paid for and unused.\n\nThe fix is dull: test what people actually do. Open a real connection to a few unrelated providers, and only act after several failures in a row.\n\nI built that as a small open source tool. It also keeps a dated log, which helps when the provider says the line looks fine from their side.\n\nhttps://github.com/eschimos/linkmedic",
       "visual_cue": "Homepage chart, light theme, Simulation label visible.",
       "cta": "Read the code"
     },
@@ -87,7 +87,7 @@
       "status": "draft",
       "channel": "x",
       "angle": "The command",
-      "copy": "Same question, asked from your own desk:\n\ngo run github.com/eeschimosu/linkmedic/daemon/cmd/linkmedicd@main check example.com\n\nIt checks the site and your line, then tells you which one is broken.",
+      "copy": "Same question, asked from your own desk:\n\ngo run github.com/eschimos/linkmedic/daemon/cmd/linkmedicd@main check example.com\n\nIt checks the site and your line, then tells you which one is broken.",
       "visual_cue": "Terminal capture with the 'Your line' row highlighted.",
       "cta": "Run it"
     },
@@ -99,7 +99,7 @@
       "community": "r/devops",
       "title": "A GitHub Action that fails when a certificate is about to expire or a redirect breaks",
       "check_first": "Read the sidebar while signed in. It overrides this plan.",
-      "copy": "Disclosure: I wrote this. MIT, nothing to buy.\n\nA small Action that checks your public addresses on a schedule. It fails the job when a name stops resolving, redirects loop, the server leaves out an intermediate certificate, the page errors, or a certificate has fewer than 21 days left. The report lands in the job summary.\n\n- uses: eeschimosu/linkmedic@main\n  with:\n    urls: |\n      https://example.com/\n    warn-days: \"21\"\n    fail-on: warn\n\nIt builds a Go binary with no dependencies outside the standard library, so there is no container to pull and little to audit. The same binary runs in a terminal and prints JSON or Markdown.\n\nThe missing intermediate is the one I find most useful: browsers often hide it, while curl and other machines fail.\n\nhttps://github.com/eeschimosu/linkmedic\n\nWhat do you check that this doesn't?",
+      "copy": "Disclosure: I wrote this. MIT, nothing to buy.\n\nA small Action that checks your public addresses on a schedule. It fails the job when a name stops resolving, redirects loop, the server leaves out an intermediate certificate, the page errors, or a certificate has fewer than 21 days left. The report lands in the job summary.\n\n- uses: eschimos/linkmedic@main\n  with:\n    urls: |\n      https://example.com/\n    warn-days: \"21\"\n    fail-on: warn\n\nIt builds a Go binary with no dependencies outside the standard library, so there is no container to pull and little to audit. The same binary runs in a terminal and prints JSON or Markdown.\n\nThe missing intermediate is the one I find most useful: browsers often hide it, while curl and other machines fail.\n\nhttps://github.com/eschimos/linkmedic\n\nWhat do you check that this doesn't?",
       "visual_cue": "None. Text post.",
       "cta": "What do you check that this doesn't?"
     },
@@ -139,7 +139,7 @@
       "status": "draft",
       "channel": "x",
       "angle": "Certificate, scheduled",
-      "copy": "Your certificate has an end date. Your calendar reminder for it has a snooze button.\n\nThis GitHub Action fails the build 21 days before:\n\nuses: eeschimosu/linkmedic@main\n\nhttps://github.com/eeschimosu/linkmedic",
+      "copy": "Your certificate has an end date. Your calendar reminder for it has a snooze button.\n\nThis GitHub Action fails the build 21 days before:\n\nuses: eschimos/linkmedic@main\n\nhttps://github.com/eschimos/linkmedic",
       "visual_cue": "A failed Action run with the summary open.",
       "cta": "Add the Action"
     },
@@ -148,7 +148,7 @@
       "status": "draft",
       "channel": "linkedin",
       "angle": "Small dependencies",
-      "copy": "I gave a small tool one rule: nothing outside Go's standard library.\n\nIt opens TLS connections, reads certificate chains, follows redirects, serves an API, exposes Prometheus metrics and drives a smart plug. The standard library covered all of it.\n\nWhat I get back is a short list of things to worry about. There is no dependency to update on a Friday, and anyone can read the whole program before they let it near their modem's power.\n\nhttps://github.com/eeschimosu/linkmedic",
+      "copy": "I gave a small tool one rule: nothing outside Go's standard library.\n\nIt opens TLS connections, reads certificate chains, follows redirects, serves an API, exposes Prometheus metrics and drives a smart plug. The standard library covered all of it.\n\nWhat I get back is a short list of things to worry about. There is no dependency to update on a Friday, and anyone can read the whole program before they let it near their modem's power.\n\nhttps://github.com/eschimos/linkmedic",
       "visual_cue": "The go.mod file, three lines long, full frame.",
       "cta": "Read the code"
     },

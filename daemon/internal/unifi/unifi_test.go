@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/eeschimosu/linkmedic/daemon/internal/unifi"
+	"github.com/eschimos/linkmedic/daemon/internal/unifi"
 )
 
 func TestHTTPReaderDetectsWANSLADrift(t *testing.T) {
