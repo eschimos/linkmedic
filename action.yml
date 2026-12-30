@@ -1,6 +1,6 @@
 name: LinkMedic site check
 description: Fail the build when a site stops answering, loops on redirects or its certificate is about to expire.
-author: eeschimosu
+author: eschimos
 branding:
   icon: activity
   color: blue

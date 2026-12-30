@@ -60,9 +60,9 @@ const PLUGS: Record<PlugKind, { label: string; plug: Record<string, unknown> }> 
 
 const INSTALL_CMD: Record<InstallMethod, string> = {
   docker:
-    "git clone https://github.com/eeschimosu/linkmedic && cd linkmedic/daemon && docker build -t linkmedicd .",
+    "git clone https://github.com/eschimos/linkmedic && cd linkmedic/daemon && docker build -t linkmedicd .",
   source:
-    "git clone https://github.com/eeschimosu/linkmedic && cd linkmedic/daemon && go build -o /usr/local/bin/linkmedicd ./cmd/linkmedicd",
+    "git clone https://github.com/eschimos/linkmedic && cd linkmedic/daemon && go build -o /usr/local/bin/linkmedicd ./cmd/linkmedicd",
 };
 
 const RUN_CMD: Record<InstallMethod, string> = {

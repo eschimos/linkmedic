@@ -19,7 +19,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/eeschimosu/linkmedic/daemon/internal/probe"
+	"github.com/eschimos/linkmedic/daemon/internal/probe"
 )
 
 const maxHops = 10

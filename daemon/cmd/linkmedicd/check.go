@@ -15,9 +15,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/eeschimosu/linkmedic/daemon/internal/config"
-	"github.com/eeschimosu/linkmedic/daemon/internal/diagnose"
-	"github.com/eeschimosu/linkmedic/daemon/internal/probe"
+	"github.com/eschimos/linkmedic/daemon/internal/config"
+	"github.com/eschimos/linkmedic/daemon/internal/diagnose"
+	"github.com/eschimos/linkmedic/daemon/internal/probe"
 )
 
 const checkUsage = `Is it the site, or your line?

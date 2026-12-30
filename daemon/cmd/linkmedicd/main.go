@@ -14,14 +14,14 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/eeschimosu/linkmedic/daemon/internal/api"
-	"github.com/eeschimosu/linkmedic/daemon/internal/config"
-	"github.com/eeschimosu/linkmedic/daemon/internal/ledger"
-	"github.com/eeschimosu/linkmedic/daemon/internal/plug"
-	"github.com/eeschimosu/linkmedic/daemon/internal/probe"
-	"github.com/eeschimosu/linkmedic/daemon/internal/sim"
-	"github.com/eeschimosu/linkmedic/daemon/internal/statemachine"
-	"github.com/eeschimosu/linkmedic/daemon/internal/unifi"
+	"github.com/eschimos/linkmedic/daemon/internal/api"
+	"github.com/eschimos/linkmedic/daemon/internal/config"
+	"github.com/eschimos/linkmedic/daemon/internal/ledger"
+	"github.com/eschimos/linkmedic/daemon/internal/plug"
+	"github.com/eschimos/linkmedic/daemon/internal/probe"
+	"github.com/eschimos/linkmedic/daemon/internal/sim"
+	"github.com/eschimos/linkmedic/daemon/internal/statemachine"
+	"github.com/eschimos/linkmedic/daemon/internal/unifi"
 )
 
 const version = "0.3.0"

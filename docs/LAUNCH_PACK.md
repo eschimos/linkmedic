@@ -98,7 +98,7 @@ Release notes to paste into `docs/release-notes.md`:
 Is it the site, or your line?
 
 - `linkmedicd check example.com` follows redirects, reads the certificate chain and compares the result with your own line. Text, JSON or Markdown. Exit code 1 when something is wrong.
-- GitHub Action: `uses: eeschimosu/linkmedic@v0.3.0`. Fails when a site breaks or its certificate gets close to its end.
+- GitHub Action: `uses: eschimos/linkmedic@v0.3.0`. Fails when a site breaks or its certificate gets close to its end.
 - https://linkmedic.iglustar.io/check/ runs the same check from outside, with a link and an image to share.
 - https://linkmedic.iglustar.io/#links checks up to 10 pasted links and shows every redirect.
 - README badge, JSON API and an MCP tool, `check_site`.
@@ -115,10 +115,10 @@ The formula is a draft in [`packaging/homebrew/linkmedicd.rb`](../packaging/home
 
 - [ ] **Eduard:** approve publishing a tap
 - [ ] After the tag, add these two lines under `homepage`, with the checksum from `curl -sL <url> | shasum -a 256`:
-  `url "https://github.com/eeschimosu/linkmedic/archive/refs/tags/v0.3.0.tar.gz"` and `sha256 "…"`
-- [ ] Create `eeschimosu/homebrew-tap` and add the file as `Formula/linkmedicd.rb`
-- [ ] Test from the tap: `brew install eeschimosu/tap/linkmedicd && brew test linkmedicd && brew audit --strict linkmedicd`
-- [ ] Rebuild the site with `PUBLIC_HOMEBREW_TAP=eeschimosu/tap`. A Homebrew tab then appears on `/check/`; until then it stays hidden, because the command would fail
+  `url "https://github.com/eschimos/linkmedic/archive/refs/tags/v0.3.0.tar.gz"` and `sha256 "…"`
+- [ ] Create `eschimos/homebrew-tap` and add the file as `Formula/linkmedicd.rb`
+- [ ] Test from the tap: `brew install eschimos/tap/linkmedicd && brew test linkmedicd && brew audit --strict linkmedicd`
+- [ ] Rebuild the site with `PUBLIC_HOMEBREW_TAP=eschimos/tap`. A Homebrew tab then appears on `/check/`; until then it stays hidden, because the command would fail
 
 ### App Store
 
@@ -145,7 +145,7 @@ for p in / /check/ /privacy/ /openapi.json /llms.txt /sitemap.xml; do
 done
 curl -s "https://linkmedic.iglustar.io/api/v1/check?url=github.com" | jq .headline
 curl -s "https://linkmedic.iglustar.io/api/v1/check?url=wrong.host.badssl.com" | jq .headline
-go run github.com/eeschimosu/linkmedic/daemon/cmd/linkmedicd@main check github.com
+go run github.com/eschimos/linkmedic/daemon/cmd/linkmedicd@main check github.com
 ```
 
 The API allows 20 checks a minute per visitor. The demo depends on `badssl.com`, a public test site that is sometimes slow; try it before you link to it.
@@ -276,9 +276,9 @@ It runs as one Go binary or a container, has Prometheus metrics, and needs no ac
 
 There is also a one-off command that needs no setup and answers "is it the site or my line?":
 
-go run github.com/eeschimosu/linkmedic/daemon/cmd/linkmedicd@main check example.com
+go run github.com/eschimos/linkmedic/daemon/cmd/linkmedicd@main check example.com
 
-Code: https://github.com/eeschimosu/linkmedic
+Code: https://github.com/eschimos/linkmedic
 
 Which plugs or routers should it support next?
 ```
@@ -300,7 +300,7 @@ Disclosure: I wrote this. MIT, nothing to buy.
 
 A small Action that checks your public addresses on a schedule. It fails the job when a name stops resolving, redirects loop, the server leaves out an intermediate certificate, the page errors, or a certificate has fewer than 21 days left. The report lands in the job summary.
 
-- uses: eeschimosu/linkmedic@main
+- uses: eschimos/linkmedic@main
   with:
     urls: |
       https://example.com/
@@ -311,7 +311,7 @@ It builds a Go binary with no dependencies outside the standard library, so ther
 
 The missing intermediate is the one I find most useful: browsers often hide it, while curl and other machines fail.
 
-https://github.com/eeschimosu/linkmedic
+https://github.com/eschimos/linkmedic
 
 What do you check that this doesn't?
 ```

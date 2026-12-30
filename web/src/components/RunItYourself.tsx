@@ -2,7 +2,7 @@ import { useState } from "react";
 import { GITHUB_REPO_URL, HOMEBREW_TAP, SITE_URL } from "../config/site";
 import CopyButton from "./CopyButton";
 
-const MODULE = "github.com/eeschimosu/linkmedic/daemon/cmd/linkmedicd@main";
+const MODULE = "github.com/eschimos/linkmedic/daemon/cmd/linkmedicd@main";
 
 const shellQuote = (s: string) => (/^[\w./:-]+$/.test(s) ? s : `'${s.replaceAll("'", `'\\''`)}'`);
 
@@ -46,7 +46,7 @@ function snippets(target: string, warnDays: number): Snippet[] {
         "  check:",
         "    runs-on: ubuntu-latest",
         "    steps:",
-        "      - uses: eeschimosu/linkmedic@main",
+        "      - uses: eschimos/linkmedic@main",
         "        with:",
         "          urls: |",
         `            ${target}`,

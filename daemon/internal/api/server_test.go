@@ -9,11 +9,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/eeschimosu/linkmedic/daemon/internal/api"
-	"github.com/eeschimosu/linkmedic/daemon/internal/config"
-	"github.com/eeschimosu/linkmedic/daemon/internal/ledger"
-	"github.com/eeschimosu/linkmedic/daemon/internal/sim"
-	"github.com/eeschimosu/linkmedic/daemon/internal/statemachine"
+	"github.com/eschimos/linkmedic/daemon/internal/api"
+	"github.com/eschimos/linkmedic/daemon/internal/config"
+	"github.com/eschimos/linkmedic/daemon/internal/ledger"
+	"github.com/eschimos/linkmedic/daemon/internal/sim"
+	"github.com/eschimos/linkmedic/daemon/internal/statemachine"
 )
 
 func TestEndToEndSimulatedSilentFreezeAndDossierAPI(t *testing.T) {

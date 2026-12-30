@@ -4,7 +4,7 @@ class Linkmedicd < Formula
   desc "Catches frozen modems and tells you if it is the site or your line"
   homepage "https://linkmedic.iglustar.io"
   license "MIT"
-  head "https://github.com/eeschimosu/linkmedic.git", branch: "main"
+  head "https://github.com/eschimos/linkmedic.git", branch: "main"
 
   depends_on "go" => :build
 

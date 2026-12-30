@@ -123,7 +123,7 @@ export function buildMcpDiscoveryDoc(siteUrl = DEFAULT_SITE_URL) {
       homepage: `${base}/`,
       openapi: `${base}/openapi.json`,
       llms: `${base}/llms.txt`,
-      repository: "https://github.com/eeschimosu/linkmedic",
+      repository: "https://github.com/eschimos/linkmedic",
     },
     tools: MCP_TOOLS.map((t) => ({ name: t.name, description: t.description })),
   };
@@ -584,12 +584,12 @@ LinkMedic detects silent bridge-mode cable and fiber modem freezes where physica
 - OpenAPI 3.1 Specification: ${base}/openapi.json (alias: ${base}/api/openapi.json)
 - Site Check ("is it the site, or your line?"): ${base}/check/ (JSON: GET ${base}/api/v1/check?url=example.com, badge: GET ${base}/api/v1/badge.svg?url=example.com)
 - Link Inspector (broken links and redirect chains in pasted text): ${base}/#links
-- Same check from your own connection: \`linkmedicd check example.com\` (Go), or as a GitHub Action: \`uses: eeschimosu/linkmedic@main\`
+- Same check from your own connection: \`linkmedicd check example.com\` (Go), or as a GitHub Action: \`uses: eschimos/linkmedic@main\`
 - Public Read-Only Failover Simulator API: POST ${base}/api/v1/simulate
 - Streamable HTTP MCP Endpoint (JSON-RPC 2.0): POST ${base}/mcp
 - MCP Server Discovery: ${base}/.well-known/mcp.json
 - WebMCP Browser Tools (\`navigator.modelContext\`): \`simulate_wan_outage\`, \`generate_isp_escalation_dossier\`, \`check_site\`
 - iOS TestFlight App ID: 6850350380
-- Source Code (MIT Daemon + Swift 6 App): https://github.com/eeschimosu/linkmedic
+- Source Code (MIT Daemon + Swift 6 App): https://github.com/eschimos/linkmedic
 `;
 }

@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/eeschimosu/linkmedic/daemon/internal/plug"
+	"github.com/eschimos/linkmedic/daemon/internal/plug"
 )
 
 func TestShellyDriverSendsHardwareToggleAfter(t *testing.T) {
