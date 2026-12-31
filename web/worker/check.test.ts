@@ -279,7 +279,7 @@ test("GET /api/v1/check limits each visitor and explains bad input", async () =>
   const { deps } = fakeDeps({ "https://shop.com/": { status: 200 } });
   const ask = (query: string) =>
     handleCheckApi(
-      new Request(`https://linkmedic.iglustar.io/api/v1/check${query}`, {
+      new Request(`https://linkmedic.ichimlabs.com/api/v1/check${query}`, {
         headers: { "CF-Connecting-IP": "198.51.100.77" },
       }),
       undefined,
@@ -297,7 +297,7 @@ test("badge is safe SVG even for hostile input", async () => {
   resetRateLimiterForTests();
   assert.doesNotMatch(buildBadge(`"><script>x</script>`, "ok", "works"), /<script/);
   const res = await handleBadge(
-    new Request("https://linkmedic.iglustar.io/api/v1/badge.svg?url=<script>"),
+    new Request("https://linkmedic.ichimlabs.com/api/v1/badge.svg?url=<script>"),
   );
   assert.equal(res.status, 200);
   assert.match(res.headers.get("content-security-policy")!, /default-src 'none'/);

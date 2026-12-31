@@ -62,7 +62,7 @@ export function drawReport(report: Report): HTMLCanvasElement {
   ctx.textAlign = "right";
   ctx.font = `600 24px ${SANS}`;
   ctx.fillStyle = INK;
-  ctx.fillText("linkmedic.iglustar.io/check", W - EDGE, 580);
+  ctx.fillText("linkmedic.ichimlabs.com/check", W - EDGE, 580);
   return canvas;
 }
 

@@ -1,4 +1,4 @@
-export const DEFAULT_SITE_URL = "https://linkmedic.iglustar.io";
+export const DEFAULT_SITE_URL = "https://linkmedic.ichimlabs.com";
 
 export function normalizeSiteUrl(raw?: string): string {
   const trimmed = (raw || DEFAULT_SITE_URL).trim().replace(/\/+$/, "");

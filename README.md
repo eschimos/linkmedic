@@ -7,7 +7,7 @@
 
 **Silent ISP-freeze watchdog, anti-boot-loop smart-plug auto-recovery, and timestamped ISP outage dossier generator.**
 
-**[Live Interactive Demo & Chart Recorder → `linkmedic.iglustar.io`](https://linkmedic.iglustar.io)**
+**[Live Interactive Demo & Chart Recorder → `linkmedic.ichimlabs.com`](https://linkmedic.ichimlabs.com)**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -51,9 +51,9 @@ It is the site. Your line opens other connections normally.
 
 Add `--json` or `--markdown` for other output, `--warn-days 30` to be warned earlier about certificates, and `--fail-on warn` for stricter exit codes (0 fine, 1 problem, 2 wrong usage).
 
-**From outside**, on [linkmedic.iglustar.io/check](https://linkmedic.iglustar.io/check/): the same report from Cloudflare's network, with a link and an image you can share. Also as `GET /api/v1/check?url=example.com` and as the `check_site` MCP tool.
+**From outside**, on [linkmedic.ichimlabs.com/check](https://linkmedic.ichimlabs.com/check/): the same report from Cloudflare's network, with a link and an image you can share. Also as `GET /api/v1/check?url=example.com` and as the `check_site` MCP tool.
 
-**A whole page of links**, on [linkmedic.iglustar.io/#links](https://linkmedic.iglustar.io/#links): paste HTML, Markdown or a list of addresses. It follows up to 10 links one redirect at a time, marks the broken ones and gives the address to use instead. The result copies as a Markdown table. [Watch it in 15 seconds](web/public/samples/demo.mp4).
+**A whole page of links**, on [linkmedic.ichimlabs.com/#links](https://linkmedic.ichimlabs.com/#links): paste HTML, Markdown or a list of addresses. It follows up to 10 links one redirect at a time, marks the broken ones and gives the address to use instead. The result copies as a Markdown table. [Watch it in 15 seconds](web/public/samples/demo.mp4).
 
 **On a schedule**, as a GitHub Action:
 
@@ -69,7 +69,7 @@ Add `--json` or `--markdown` for other output, `--warn-days 30` to be warned ear
 **In a README**, as a badge:
 
 ```markdown
-[![Site check](https://linkmedic.iglustar.io/api/v1/badge.svg?url=example.com)](https://linkmedic.iglustar.io/check/?url=example.com)
+[![Site check](https://linkmedic.ichimlabs.com/api/v1/badge.svg?url=example.com)](https://linkmedic.ichimlabs.com/check/?url=example.com)
 ```
 
 ---

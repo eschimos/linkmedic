@@ -24,7 +24,7 @@ const HOP_TIMEOUT_MS = 8000;
 const CHAIN_TIMEOUT_MS = 8000;
 const TOTAL_TIMEOUT_MS = 25_000;
 const MAX_URL_LENGTH = 2000;
-const USER_AGENT = "LinkMedic-Check/0.3 (+https://linkmedic.iglustar.io/check/)";
+const USER_AGENT = "LinkMedic-Check/0.3 (+https://linkmedic.ichimlabs.com/check/)";
 
 export function parseTarget(raw: string): URL {
   const text = raw.trim();

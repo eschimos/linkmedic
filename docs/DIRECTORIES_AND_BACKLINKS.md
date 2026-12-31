@@ -69,7 +69,7 @@ I made linkmedicd, an open source (MIT) command that answers "is it the site, or
 It follows redirects, reads the certificate chain, spots a missing intermediate, and compares the result with your own connection. It prints text, JSON or Markdown and sets an exit code. The same binary runs as a GitHub Action that fails before a certificate expires. No dependencies outside Go's standard library, no account.
 
 Try it: go run github.com/eschimos/linkmedic/daemon/cmd/linkmedicd@main check example.com
-In the browser: https://linkmedic.iglustar.io/check/
+In the browser: https://linkmedic.ichimlabs.com/check/
 Code: https://github.com/eschimos/linkmedic
 
 It began as a watchdog for modems that freeze but still answer ping, and it still does that.
@@ -85,7 +85,7 @@ Sign in with GitHub at `devhunt.org`. Command line and monitoring tools are acce
 |---|---|
 | Name | `LinkMedic` |
 | Tagline | `Is it the site, or your line? One command, one answer.` |
-| Website | `https://linkmedic.iglustar.io/check/` |
+| Website | `https://linkmedic.ichimlabs.com/check/` |
 | Repository | `https://github.com/eschimos/linkmedic` |
 | Categories | Command line, monitoring, open source |
 
@@ -104,7 +104,7 @@ Sign in and choose "Suggest new application". Icon 280×280 or larger, no links 
 | Field | Text |
 |---|---|
 | Name | `LinkMedic` |
-| Website | `https://linkmedic.iglustar.io` |
+| Website | `https://linkmedic.ichimlabs.com` |
 | Licence | Open source (MIT), free |
 | Platforms | Linux, Mac, Docker, self-hosted, online |
 | Alternative to | Uptime Kuma, SmokePing, PingPlotter, "Down for everyone or just me" |
@@ -150,7 +150,7 @@ The submission form was not checked today.
 | Field | Text |
 |---|---|
 | Name | `LinkMedic` |
-| Website | `https://linkmedic.iglustar.io` |
+| Website | `https://linkmedic.ichimlabs.com` |
 | Category | Network monitoring, website monitoring |
 | Pricing | Free, open source |
 | One line | `Tells you whether it is the site or your line, and restarts a frozen modem safely.` |
@@ -186,8 +186,8 @@ Drafts for r/selfhosted, r/devops and r/networking are in [`LAUNCH_PACK.md`](LAU
 
 | Where | Link |
 |---|---|
-| GitHub "About" | `https://linkmedic.iglustar.io` (already set) |
+| GitHub "About" | `https://linkmedic.ichimlabs.com` (already set) |
 | README badge examples | `/check/?url=…` |
 | README and site footer | `/#links`, the link inspector |
 | GitHub Action summary | Add a link to the full report once the Action is tagged |
-| `linkmedic.ichim.me` | Keeps working as an alias; every page names `linkmedic.iglustar.io` as canonical |
+| `linkmedic.ichim.me` | Keeps working as an alias; every page names `linkmedic.ichimlabs.com` as canonical |

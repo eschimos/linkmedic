@@ -5,7 +5,7 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "vars": {
-    "SITE_URL": "https://linkmedic.iglustar.io"
+    "SITE_URL": "https://linkmedic.ichimlabs.com"
   },
   // Calls to our own hostnames must take the public route instead of looping inside this Worker.
   "compatibility_flags": ["global_fetch_strictly_public"],
@@ -41,7 +41,7 @@
   },
   "routes": [
     {
-      "pattern": "linkmedic.iglustar.io",
+      "pattern": "linkmedic.ichimlabs.com",
       "custom_domain": true
     },
     {

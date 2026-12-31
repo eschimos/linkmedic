@@ -16,7 +16,7 @@ The keywords leave out words from the name and subtitle, which Apple already sea
 | Bundle ID | `be.ichim.linkmedic`, `be.ichim.linkmedic.mac` (registered, so they stay) |
 | Version | `1.0.0` |
 | Categories | Utilities / Developer Tools |
-| Website and support | https://linkmedic.iglustar.io |
-| Privacy policy | https://linkmedic.iglustar.io/privacy |
+| Website and support | https://linkmedic.ichimlabs.com |
+| Privacy policy | https://linkmedic.ichimlabs.com/privacy |
 | Privacy manifest | `apple/Shared/PrivacyInfo.xcprivacy` |
 | Account deletion | No account. |

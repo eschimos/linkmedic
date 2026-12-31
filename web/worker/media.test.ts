@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { handleRequest } from "./index.ts";
 
-const VIDEO_URL = "https://linkmedic.iglustar.io/samples/demo.mp4";
+const VIDEO_URL = "https://linkmedic.ichimlabs.com/samples/demo.mp4";
 const ETAG = '"demo-v1"';
 const video = new Uint8Array(
   await readFile(new URL("../public/samples/demo.mp4", import.meta.url)),
@@ -112,7 +112,7 @@ test("HEAD, 304 and missing videos pass through", async () => {
   const missing = await get(
     { Range: "bytes=0-1023" },
     "GET",
-    "https://linkmedic.iglustar.io/samples/none.mp4",
+    "https://linkmedic.ichimlabs.com/samples/none.mp4",
   );
   assert.equal(missing.status, 404);
 });
