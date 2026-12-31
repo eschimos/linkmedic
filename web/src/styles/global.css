@@ -187,7 +187,8 @@ button:not(:disabled) {
   }
 
   .segmented > button {
-    min-height: 38px;
+    min-height: 44px;
+    min-width: 44px;
     padding: 0 0.8rem;
     border: 0;
     border-radius: 999px;
@@ -458,8 +459,12 @@ button:not(:disabled) {
     width: 44px;
     height: 44px;
   }
-  footer a {
+  footer a,
+  .suite-row a {
     padding-block: 10px;
+    padding-inline: 6px;
+    min-width: 44px;
+    justify-content: center;
   }
 }
 

@@ -281,7 +281,7 @@ export default function FreezeRecorder() {
         </p>
         <button
           type="button"
-          className="btn btn-quiet btn-sm w-[6.6rem] max-[420px]:w-auto"
+          className="btn btn-quiet btn-sm w-[6.6rem] max-[420px]:w-auto min-w-[44px] min-h-[44px]"
           aria-label={buttonLabel}
           onClick={() => (playing ? stop(true) : play(mode, pausedMidway ? t : 0))}
         >
