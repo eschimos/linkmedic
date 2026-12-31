@@ -11,6 +11,7 @@ const navItems = COPY.nav.map((item) => ({
   label: item.label,
   href: isHome || item.href.startsWith("/") ? item.href : `/${item.href}`,
 }));
+const desktopNavItems = navItems.filter((item) => ["How it works", "Check a site", "Pro"].includes(item.label));
 const setupHref = isHome ? "#setup" : "/#setup";
 ---
 
@@ -18,7 +19,7 @@ const setupHref = isHome ? "#setup" : "/#setup";
   <nav class="wrap h-16 flex items-center gap-2" aria-label="Main">
     <a
       href={isHome ? "#top" : "/"}
-      class="inline-flex items-center gap-2.5 no-underline text-ink mr-auto min-w-0"
+      class="inline-flex min-h-[44px] items-center gap-2.5 no-underline text-ink mr-auto min-w-0"
     >
       <img src="/favicon.svg" alt="" width="30" height="30" class="brand-mark shrink-0" />
       <span class="text-[20px] font-extrabold tracking-[-0.035em] max-[359px]:sr-only">
@@ -27,22 +28,14 @@ const setupHref = isHome ? "#setup" : "/#setup";
     </a>
 
     <div class="hidden lg:flex items-center gap-1 mr-2">
-      {navItems.map((item) => (
+      {desktopNavItems.map((item) => (
         <a
           href={item.href}
-          class="px-3 py-2 rounded-[6px] text-[15px] font-medium text-ink-2 hover:text-ink no-underline"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-3 rounded-[6px] text-[15px] font-medium text-ink-2 hover:text-ink no-underline"
         >
           {item.label}
         </a>
       ))}
-      {REPO_IS_PUBLIC && (
-        <a
-          href={GITHUB_REPO_URL}
-          class="px-3 py-2 rounded-[6px] text-[15px] font-medium text-ink-2 hover:text-ink no-underline"
-        >
-          GitHub
-        </a>
-      )}
     </div>
 
     <button id="theme-toggle" type="button" class="suite-theme" aria-pressed="false" aria-label="Dark theme" title="Switch between light and dark">
