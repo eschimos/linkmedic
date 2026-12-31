@@ -99,8 +99,8 @@ Is it the site, or your line?
 
 - `linkmedicd check example.com` follows redirects, reads the certificate chain and compares the result with your own line. Text, JSON or Markdown. Exit code 1 when something is wrong.
 - GitHub Action: `uses: eschimos/linkmedic@v0.3.0`. Fails when a site breaks or its certificate gets close to its end.
-- https://linkmedic.iglustar.io/check/ runs the same check from outside, with a link and an image to share.
-- https://linkmedic.iglustar.io/#links checks up to 10 pasted links and shows every redirect.
+- https://linkmedic.ichimlabs.com/check/ runs the same check from outside, with a link and an image to share.
+- https://linkmedic.ichimlabs.com/#links checks up to 10 pasted links and shows every redirect.
 - README badge, JSON API and an MCP tool, `check_site`.
 
 First tagged release. The watchdog itself is unchanged: dry run by default.
@@ -133,7 +133,7 @@ State: TestFlight by invitation, App ID `6850350380`. Text, review notes and scr
 
 Details in [`DOMAIN-AND-CF.md`](DOMAIN-AND-CF.md).
 
-- [x] `linkmedic.iglustar.io` is the canonical address; `linkmedic.ichim.me` stays as an alias
+- [x] `linkmedic.ichimlabs.com` is the canonical address; `linkmedic.ichim.me` stays as an alias
 - [x] HSTS, CSP, `X-Frame-Options`, `X-Content-Type-Options`
 - [ ] Buy nothing for this launch. A separate domain is only worth discussing once people search for the name
 
@@ -141,10 +141,10 @@ Details in [`DOMAIN-AND-CF.md`](DOMAIN-AND-CF.md).
 
 ```bash
 for p in / /check/ /privacy/ /openapi.json /llms.txt /sitemap.xml; do
-  curl -s -o /dev/null -w "%{http_code} $p\n" "https://linkmedic.iglustar.io$p"
+  curl -s -o /dev/null -w "%{http_code} $p\n" "https://linkmedic.ichimlabs.com$p"
 done
-curl -s "https://linkmedic.iglustar.io/api/v1/check?url=github.com" | jq .headline
-curl -s "https://linkmedic.iglustar.io/api/v1/check?url=wrong.host.badssl.com" | jq .headline
+curl -s "https://linkmedic.ichimlabs.com/api/v1/check?url=github.com" | jq .headline
+curl -s "https://linkmedic.ichimlabs.com/api/v1/check?url=wrong.host.badssl.com" | jq .headline
 go run github.com/eschimos/linkmedic/daemon/cmd/linkmedicd@main check github.com
 ```
 
@@ -157,7 +157,7 @@ The API allows 20 checks a minute per visitor. The demo depends on `badssl.com`,
 **Write this one yourself.** The [guidelines](https://news.ycombinator.com/newsguidelines.html) say not to post generated or AI-edited text, and [Show HN](https://news.ycombinator.com/showhn.html) wants the maker there to answer. Do not ask anyone to upvote or comment.
 
 - Start the title with `Show HN:`; the limit is 80 characters. Name the failure (a frozen modem that still answers ping), because that is the part people have not seen written down.
-- Link to `https://linkmedic.iglustar.io` or to the repository. The repository suits HN slightly better.
+- Link to `https://linkmedic.ichimlabs.com` or to the repository. The repository suits HN slightly better.
 - Leave the text box empty and put the story in the first comment.
 
 **Questions to answer in that comment, in your own words**
@@ -352,7 +352,7 @@ Handles were not checked, because that needs a signed-in browser. Try `linkmedic
 **X** (limit 160)
 
 ```text
-Is it the site, or your line? Open source modem watchdog and site check. MIT, no account. linkmedic.iglustar.io
+Is it the site, or your line? Open source modem watchdog and site check. MIT, no account. linkmedic.ichimlabs.com
 ```
 
 **GitHub repository description** (limit 350)

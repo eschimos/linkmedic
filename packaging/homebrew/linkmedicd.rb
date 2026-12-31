@@ -2,7 +2,7 @@
 # then add `url` and `sha256` for the tag. Steps: docs/LAUNCH_PACK.md, "Homebrew".
 class Linkmedicd < Formula
   desc "Catches frozen modems and tells you if it is the site or your line"
-  homepage "https://linkmedic.iglustar.io"
+  homepage "https://linkmedic.ichimlabs.com"
   license "MIT"
   head "https://github.com/eschimos/linkmedic.git", branch: "main"
 

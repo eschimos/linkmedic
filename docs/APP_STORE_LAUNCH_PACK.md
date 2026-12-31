@@ -18,9 +18,9 @@
 | **Content Rights** | Does not contain third-party rights-managed content | — |
 | **Age Rating** | `4+` (All answers: None) | — |
 | **Copyright** | `© 2026 LinkMedic Contributors` | — |
-| **Support URL** | `https://linkmedic.iglustar.io` | — |
-| **Marketing URL** | `https://linkmedic.iglustar.io` | — |
-| **Privacy Policy URL** | `https://linkmedic.iglustar.io/privacy` | Live `HTTP 200` |
+| **Support URL** | `https://linkmedic.ichimlabs.com` | — |
+| **Marketing URL** | `https://linkmedic.ichimlabs.com` | — |
+| **Privacy Policy URL** | `https://linkmedic.ichimlabs.com/privacy` | Live `HTTP 200` |
 | **Export Compliance** | `ITSAppUsesNonExemptEncryption = NO` (standard HTTPS/TLS only; declared in both targets) | — |
 
 ### Promotional Text (`161 / 170 chars`)
@@ -133,7 +133,7 @@ Verified and fixed in [`apple/LinkMedic.xcodeproj/project.pbxproj`](../apple/Lin
 - [x] **Apple Privacy Manifest (`PrivacyInfo.xcprivacy`):** Added [`apple/Shared/PrivacyInfo.xcprivacy`](../apple/Shared/PrivacyInfo.xcprivacy) declaring `NSPrivacyTracking = false`, empty collected data types, and `NSPrivacyAccessedAPICategoryUserDefaults` (`CA92.1`); bundled into both `LinkMedic-iOS` and `LinkMedic-macOS`.
 - [x] **iOS Info.plist keys:** `ITSAppUsesNonExemptEncryption = NO`, `NSLocalNetworkUsageDescription`, and full iPhone + iPad multitasking orientations (`UISupportedInterfaceOrientations` + `UISupportedInterfaceOrientations_iPad`).
 - [x] **macOS Sandbox & Hardened Runtime:** Added [`apple/macOS/LinkMedicMac.entitlements`](../apple/macOS/LinkMedicMac.entitlements) (`com.apple.security.app-sandbox`, `com.apple.security.network.client`, `com.apple.security.files.user-selected.read-write`), `ENABLE_HARDENED_RUNTIME = YES`, and `ITSAppUsesNonExemptEncryption = NO`.
-- [x] **Live Privacy Policy URL:** Deployed at `https://linkmedic.iglustar.io/privacy` (`HTTP 200`).
+- [x] **Live Privacy Policy URL:** Deployed at `https://linkmedic.ichimlabs.com/privacy` (`HTTP 200`).
 - [x] **Builds verified:** `LinkMedic-iOS` Release (`generic/platform=iOS`), `LinkMedic-iOS` Simulator, `LinkMedic-macOS` Release (`platform=macOS`), and `LinkMedicKit` `swift test` (4/4 pass).
 
 ---

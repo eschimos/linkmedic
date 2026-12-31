@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import { PRO_PLANS, SUITE_PASS, proSection, type SuiteApp } from "../src/suite-pro/pro.ts";
 import { handlePro, saleState } from "../src/suite-pro/pro-worker.ts";
 
-const SITE = "https://flapboard.iglustar.io";
+const SITE = "https://flapboard.ichimlabs.com";
 const SESSION = `cs_live_${"a1B2".repeat(8)}`;
 const SECRET = "5e".repeat(32);
 const SECRET_HASH = Array.from(

@@ -123,7 +123,7 @@ struct HardwareSetupView: View {
 
                 ProSettingsSection(
                     name: "LinkMedic",
-                    site: URL(string: "https://linkmedic.iglustar.io/#pro")!,
+                    site: URL(string: "https://linkmedic.ichimlabs.com/#pro")!,
                     store: pro
                 )
             }

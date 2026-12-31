@@ -4,7 +4,7 @@ import { handleRequest, resetRateLimiterForTests } from "./index.ts";
 
 test("GET /openapi.json and /api/openapi.json serve valid OpenAPI 3.1.0 spec", async () => {
   for (const path of ["/openapi.json", "/api/openapi.json"]) {
-    const res = await handleRequest(new Request(`https://linkmedic.iglustar.io${path}`));
+    const res = await handleRequest(new Request(`https://linkmedic.ichimlabs.com${path}`));
     assert.equal(res.status, 200);
     assert.match(res.headers.get("content-type") ?? "", /application\/json/);
     const doc = (await res.json()) as { openapi: string; paths: Record<string, unknown> };
@@ -17,7 +17,7 @@ test("GET /openapi.json and /api/openapi.json serve valid OpenAPI 3.1.0 spec", a
 
 test("GET /.well-known/mcp.json advertises Streamable HTTP MCP discovery", async () => {
   const res = await handleRequest(
-    new Request("https://linkmedic.iglustar.io/.well-known/mcp.json"),
+    new Request("https://linkmedic.ichimlabs.com/.well-known/mcp.json"),
   );
   assert.equal(res.status, 200);
   const doc = (await res.json()) as {
@@ -25,7 +25,7 @@ test("GET /.well-known/mcp.json advertises Streamable HTTP MCP discovery", async
     tools: unknown[];
   };
   assert.equal(doc.transport.type, "streamable-http");
-  assert.equal(doc.transport.endpoint, "https://linkmedic.iglustar.io/mcp");
+  assert.equal(doc.transport.endpoint, "https://linkmedic.ichimlabs.com/mcp");
   assert.equal(doc.tools.length, 4);
 });
 
@@ -33,7 +33,7 @@ test("POST /mcp handles initialize, ping, tools/list, tools/call, and notificati
   resetRateLimiterForTests();
   const postMcp = (payload: unknown) =>
     handleRequest(
-      new Request("https://linkmedic.iglustar.io/mcp", {
+      new Request("https://linkmedic.ichimlabs.com/mcp", {
         method: "POST",
         headers: { "Content-Type": "application/json", "CF-Connecting-IP": "198.51.100.10" },
         body: JSON.stringify(payload),
@@ -121,7 +121,7 @@ test("POST /mcp handles initialize, ping, tools/list, tools/call, and notificati
 test("POST /api/v1/simulate enforces rate limit and unknown /api/* returns 404", async () => {
   resetRateLimiterForTests();
   const res = await handleRequest(
-    new Request("https://linkmedic.iglustar.io/api/v1/simulate", {
+    new Request("https://linkmedic.ichimlabs.com/api/v1/simulate", {
       method: "POST",
       headers: { "Content-Type": "application/json", "CF-Connecting-IP": "198.51.100.77" },
       body: JSON.stringify({ mode: "unprotected" }),
@@ -132,7 +132,7 @@ test("POST /api/v1/simulate enforces rate limit and unknown /api/* returns 404",
   assert.equal(body.call_survived, false);
   assert.equal(body.hardware_touched, false);
 
-  const missing = await handleRequest(new Request("https://linkmedic.iglustar.io/api/v1/status"));
+  const missing = await handleRequest(new Request("https://linkmedic.ichimlabs.com/api/v1/status"));
   assert.equal(missing.status, 404);
 });
 
@@ -161,7 +161,7 @@ test("Worker guards against null bodies, bad hysteresis types, URL host aliases,
 
   // null JSON body on /api/v1/simulate -> 400 (never throws TypeError)
   const nullRes = await handleRequest(
-    new Request("https://linkmedic.iglustar.io/api/v1/simulate", {
+    new Request("https://linkmedic.ichimlabs.com/api/v1/simulate", {
       method: "POST",
       headers: { "Content-Type": "application/json", "CF-Connecting-IP": "198.51.100.88" },
       body: "null",
@@ -171,7 +171,7 @@ test("Worker guards against null bodies, bad hysteresis types, URL host aliases,
 
   // String "5" for cycle_cooldown_mins & URL-form plug_host matching gateway_host -> valid: false
   const valRes = await handleRequest(
-    new Request("https://linkmedic.iglustar.io/mcp", {
+    new Request("https://linkmedic.ichimlabs.com/mcp", {
       method: "POST",
       headers: { "Content-Type": "application/json", "CF-Connecting-IP": "198.51.100.88" },
       body: JSON.stringify({
@@ -198,7 +198,7 @@ test("Worker guards against null bodies, bad hysteresis types, URL host aliases,
 
   // JSON-RPC batch support (ping + notification)
   const batchRes = await handleRequest(
-    new Request("https://linkmedic.iglustar.io/mcp", {
+    new Request("https://linkmedic.ichimlabs.com/mcp", {
       method: "POST",
       headers: { "Content-Type": "application/json", "CF-Connecting-IP": "198.51.100.88" },
       body: JSON.stringify([
@@ -214,7 +214,7 @@ test("Worker guards against null bodies, bad hysteresis types, URL host aliases,
 
   // Invalid object id -> 400
   const badIdRes = await handleRequest(
-    new Request("https://linkmedic.iglustar.io/mcp", {
+    new Request("https://linkmedic.ichimlabs.com/mcp", {
       method: "POST",
       headers: { "Content-Type": "application/json", "CF-Connecting-IP": "198.51.100.88" },
       body: JSON.stringify({ jsonrpc: "2.0", id: { bad: true }, method: "ping" }),
@@ -224,14 +224,14 @@ test("Worker guards against null bodies, bad hysteresis types, URL host aliases,
 });
 
 test("GET /api/health answers 200 JSON and refuses writes", async () => {
-  const res = await handleRequest(new Request("https://linkmedic.iglustar.io/api/health"));
+  const res = await handleRequest(new Request("https://linkmedic.ichimlabs.com/api/health"));
   assert.equal(res.status, 200);
   assert.match(res.headers.get("content-type") ?? "", /application\/json/);
   assert.equal(res.headers.get("cache-control"), "no-store");
   assert.deepEqual(await res.json(), { ok: true, service: "linkmedic" });
 
   const post = await handleRequest(
-    new Request("https://linkmedic.iglustar.io/api/health", { method: "POST" }),
+    new Request("https://linkmedic.ichimlabs.com/api/health", { method: "POST" }),
   );
   assert.equal(post.status, 405);
 });

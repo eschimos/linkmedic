@@ -95,7 +95,7 @@ func runCheck(args []string, stdout, stderr io.Writer) int {
 	opt := diagnose.Options{
 		Timeout:  *timeout,
 		WarnDays: *warnDays,
-		Agent:    "LinkMedic-Check/" + version + " (+https://linkmedic.iglustar.io/check/)",
+		Agent:    "LinkMedic-Check/" + version + " (+https://linkmedic.ichimlabs.com/check/)",
 	}
 	if !*skipLine {
 		p := config.DefaultConfig().Probe

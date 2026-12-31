@@ -16,7 +16,7 @@ Slides 2 to 5 show the real interface. The example links use domains reserved fo
 
 [`web/public/samples/demo.mp4`](../../web/public/samples/demo.mp4): 15 seconds, 1920×1080, H.264 and AAC, under 5 MB. On the site it plays only when the visitor presses play. It shows the real interface with example data; waiting times are shortened.
 
-Product Hunt takes a YouTube link for video, so uploading it there is a separate step that needs approval. Hacker News takes no images: link to `https://linkmedic.iglustar.io/#links` instead.
+Product Hunt takes a YouTube link for video, so uploading it there is a separate step that needs approval. Hacker News takes no images: link to `https://linkmedic.ichimlabs.com/#links` instead.
 
 ## Before posting
 
