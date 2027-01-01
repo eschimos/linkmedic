@@ -142,7 +142,7 @@ public final class WatchdogStore {
         self.outages = resolvedProfile.useOfflineSimulator ? Self.seedHistoricalOutages() : []
         self.samples = Self.seedBaselineSamples(endingAt: now)
         if !resolvedProfile.useOfflineSimulator {
-            self.liveConnectionStatus = "Live daemon mode — tap Sync or wait for poll"
+            self.liveConnectionStatus = "Live daemon mode. Tap Sync now, or wait for the next poll."
             startLivePolling()
         }
     }
@@ -441,7 +441,7 @@ public final class WatchdogStore {
         } else {
             isSimulatedData = false
             outages = []
-            liveConnectionStatus = "Live daemon mode — syncing..."
+            liveConnectionStatus = "Live daemon mode. Syncing…"
             startLivePolling()
         }
     }

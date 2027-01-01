@@ -53,7 +53,7 @@ public enum SmartPlugDriverKind: String, Codable, Sendable, CaseIterable, Identi
 
     public var subtitle: String {
         switch self {
-        case .homey: "Triggers local Homey flow (OFF 30s -> ON inside hub)"
+        case .homey: "Starts a local Homey flow. The hub turns the plug off for 30 s, then on."
         case .shelly: "Uses hardware toggle_after timer on local LAN RPC"
         case .tplinkMatter: "Calls local Matter/Kasa bridge timed power cycle"
         case .mock: "Safe in-memory simulator, zero physical relay calls"

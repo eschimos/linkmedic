@@ -203,7 +203,7 @@ public enum DossierPDFGenerator {
                 ctx.fill(CGRect(x: 0, y: cursorY - bannerH, width: pageWidth, height: bannerH))
                 drawText(
                     ctx: ctx,
-                    text: "SIMULATED SAMPLE DATA — Generated from LinkMedic Offline Hardware Simulator (not live ISP evidence)",
+                    text: "SIMULATED SAMPLE DATA: Generated from LinkMedic Offline Hardware Simulator (not live ISP evidence)",
                     fontName: "Helvetica-Bold",
                     size: 8.5,
                     color: amberInk,
@@ -268,7 +268,7 @@ public enum DossierPDFGenerator {
             ctx.fill(CGRect(x: 0, y: pageHeight - hdrH, width: pageWidth, height: hdrH))
             ctx.setFillColor(cobalt)
             ctx.fill(CGRect(x: 0, y: pageHeight - 4, width: pageWidth, height: 4))
-            drawText(ctx: ctx, text: "LinkMedic — ISP Incident Ledger (continued)", fontName: "Helvetica-Bold", size: 12, color: white, rect: CGRect(x: margin, y: pageHeight - 36, width: 340, height: 18))
+            drawText(ctx: ctx, text: "LinkMedic: ISP Incident Ledger (continued)", fontName: "Helvetica-Bold", size: 12, color: white, rect: CGRect(x: margin, y: pageHeight - 36, width: 340, height: 18))
             drawText(ctx: ctx, text: "\(dossier.isp.provider) · \(dossier.isp.accountRef)", fontName: "Helvetica", size: 9.5, color: CGColor(red: 0.78, green: 0.84, blue: 0.91, alpha: 1), rect: CGRect(x: pageWidth - margin - 200, y: pageHeight - 35, width: 200, height: 16))
             cursorY = pageHeight - hdrH
 
@@ -276,7 +276,7 @@ public enum DossierPDFGenerator {
                 let bannerH: CGFloat = 22
                 ctx.setFillColor(amberBg)
                 ctx.fill(CGRect(x: 0, y: cursorY - bannerH, width: pageWidth, height: bannerH))
-                drawText(ctx: ctx, text: "SIMULATED SAMPLE DATA — Offline Hardware Simulator", fontName: "Helvetica-Bold", size: 8, color: amberInk, rect: CGRect(x: margin, y: cursorY - 16, width: contentWidth, height: 12))
+                drawText(ctx: ctx, text: "SIMULATED SAMPLE DATA: Offline Hardware Simulator", fontName: "Helvetica-Bold", size: 8, color: amberInk, rect: CGRect(x: margin, y: cursorY - 16, width: contentWidth, height: 12))
                 cursorY -= bannerH
             }
             cursorY -= 20
