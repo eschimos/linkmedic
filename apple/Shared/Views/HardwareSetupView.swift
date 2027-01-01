@@ -20,105 +20,114 @@ struct HardwareSetupView: View {
                     .labelsHidden()
                 }
 
-                Section("Smart Plug Recovery Driver") {
+                Section {
                     Picker("Driver", selection: $store.profile.plugDriver) {
                         ForEach(SmartPlugDriverKind.allCases) { kind in
                             Text(kind.displayName).tag(kind)
                         }
                     }
+                    labeledField("Host or IP", text: $store.profile.plugHost, isURL: true)
+                    labeledField("Flow or switch ID", text: $store.profile.plugTargetID, technical: true)
+                    labeledField("Name", text: $store.profile.plugName)
+                } header: {
+                    Text("Smart plug")
+                } footer: {
                     Text(store.profile.plugDriver.subtitle)
-                        .font(.caption)
-                        .foregroundStyle(TelemetryTheme.textSecondary)
+                }
 
-                    labeledField("Plug Host / IP", text: $store.profile.plugHost, isURL: true)
-                    labeledField("Flow or Switch ID", text: $store.profile.plugTargetID, technical: true)
-                    labeledField("Plug Label", text: $store.profile.plugName)
-
-                    Toggle("Dry-Run Safety Lock (No Live Relay Cuts)", isOn: $store.profile.dryRun)
+                Section {
+                    Toggle("Dry run", isOn: $store.profile.dryRun)
                         .tint(TelemetryTheme.okFill)
-                    Toggle("Arm Automatic Silent-Freeze Cycling", isOn: Binding(
+                    Toggle("Auto-cycle on a silent freeze", isOn: Binding(
                         get: { store.profile.armed },
                         set: { newVal in Task { await store.setArmedRemote(newVal) } }
                     ))
                     .tint(TelemetryTheme.actionFill)
 
-                    Button("Run Safe Dry-Run Relay Check") {
+                    Button("Test the relay in dry run") {
                         dryRunOutput = store.runDryRunPlugTest()
                     }
                     .tint(TelemetryTheme.signalCobalt)
-
-                    if let dryRunOutput {
-                        Text(dryRunOutput)
-                            .font(.caption)
-                            .foregroundStyle(TelemetryTheme.signalOK)
-                    }
+                } header: {
+                    Text("Recovery")
+                } footer: {
+                    Text(dryRunOutput ?? "A dry run never switches the real relay.")
                 }
 
-                Section("Anti-Boot-Loop Hysteresis Floors") {
-                    Stepper(
-                        "Stuck Threshold: \(store.profile.hysteresis.stuckThreshold) ticks",
+                Section {
+                    guardStepper(
+                        "Stuck threshold", "\(store.profile.hysteresis.stuckThreshold) ticks",
                         value: $store.profile.hysteresis.stuckThreshold,
                         in: 2...8
                     )
-                    Stepper(
-                        "Backup Hold-Down: \(store.profile.hysteresis.backupHoldDownMins) min",
+                    guardStepper(
+                        "Backup hold-down", "\(store.profile.hysteresis.backupHoldDownMins) min",
                         value: $store.profile.hysteresis.backupHoldDownMins,
                         in: 10...60,
                         step: 5
                     )
-                    Stepper(
-                        "Cycle Cooldown: \(store.profile.hysteresis.cycleCooldownMins) min",
+                    guardStepper(
+                        "Cycle cooldown", "\(store.profile.hysteresis.cycleCooldownMins) min",
                         value: $store.profile.hysteresis.cycleCooldownMins,
                         in: 30...360,
                         step: 15
                     )
-                    Stepper(
-                        "24h Circuit Breaker: \(store.profile.hysteresis.maxCyclesPer24h) cycles",
+                    guardStepper(
+                        "Cycles in 24h", "\(store.profile.hysteresis.maxCyclesPer24h)",
                         value: $store.profile.hysteresis.maxCyclesPer24h,
                         in: 1...6
                     )
-                    Stepper(
-                        "Power-Off Duration: \(store.profile.hysteresis.plugOffSeconds) s",
+                    guardStepper(
+                        "Power off for", "\(store.profile.hysteresis.plugOffSeconds) s",
                         value: $store.profile.hysteresis.plugOffSeconds,
                         in: 15...90,
                         step: 5
                     )
+                } header: {
+                    Text("Safety guards")
+                } footer: {
+                    Text("These limits stop the modem from being restarted in a loop.")
                 }
 
-                Section("ISP & Dual-WAN Profile (Used in PDF Dossier)") {
-                    labeledField("ISP Provider", text: $store.profile.isp.provider)
-                    labeledField("Modem Model", text: $store.profile.isp.modemModel, technical: true)
+                Section {
+                    labeledField("Provider", text: $store.profile.isp.provider)
+                    labeledField("Modem model", text: $store.profile.isp.modemModel, technical: true)
                     labeledField("Modem MAC", text: $store.profile.isp.modemMAC, technical: true)
-                    labeledField("Account Reference", text: $store.profile.isp.accountRef, technical: true)
-                    LabeledContent("Monthly Fee (EUR)") {
+                    labeledField("Account reference", text: $store.profile.isp.accountRef, technical: true)
+                    LabeledContent("Monthly fee (EUR)") {
                         TextField("68.50", value: $store.profile.isp.monthlyFeeEUR, format: .number.precision(.fractionLength(2)))
                             .multilineTextAlignment(.trailing)
                             #if os(iOS)
                             .keyboardType(.decimalPad)
                             #endif
                     }
-                    Toggle("Modem in Bridge Mode", isOn: $store.profile.isp.bridgeMode)
-                    labeledField("Primary WAN Interface", text: $store.profile.isp.primaryIface, technical: true)
-                    labeledField("Backup WAN Label", text: $store.profile.isp.backupLabel)
-                    labeledField("Gateway Host", text: $store.profile.unifiGatewayHost, technical: true)
+                    Toggle("Bridge mode", isOn: $store.profile.isp.bridgeMode)
+                    labeledField("Primary interface", text: $store.profile.isp.primaryIface, technical: true)
+                    labeledField("Backup name", text: $store.profile.isp.backupLabel)
+                    labeledField("Gateway host", text: $store.profile.unifiGatewayHost, technical: true)
+                } header: {
+                    Text("Provider and connections")
+                } footer: {
+                    Text("These details go into the PDF dossier.")
                 }
 
-                Section("Local Daemon Endpoint") {
-                    Toggle("Use Built-In Offline Hardware Simulator", isOn: $store.profile.useOfflineSimulator)
+                Section {
+                    Toggle("Use the simulator", isOn: $store.profile.useOfflineSimulator)
                     labeledField("linkmedicd URL", text: $store.profile.daemonURL, isURL: true)
-                    LabeledContent("API Bearer Token") {
+                    LabeledContent("API token") {
                         SecureField("Optional on loopback", text: $store.daemonBearerToken)
                             .multilineTextAlignment(.trailing)
                     }
-                    Button("Sync Live Daemon Now") {
+                    Button("Sync now") {
                         Task {
                             _ = await store.syncFromLiveDaemon()
                         }
                     }
                     .tint(TelemetryTheme.signalCobalt)
+                } header: {
+                    Text("Daemon")
+                } footer: {
                     Text(store.liveConnectionStatus)
-                        .font(.caption)
-                        .foregroundStyle(TelemetryTheme.textSecondary)
                 }
 
                 ProSettingsSection(
@@ -132,7 +141,20 @@ struct HardwareSetupView: View {
         .formStyle(.grouped)
         .scrollContentBackground(.hidden)
         .background(TelemetryTheme.ground)
-        .navigationTitle("Hardware & Guards")
+        #if os(iOS)
+        .scrollDismissesKeyboard(.interactively)
+        #endif
+        .sensoryFeedback(.selection, trigger: appearance)
+        .sensoryFeedback(.success, trigger: dryRunOutput) { $1 != nil }
+        .navigationTitle("Hardware")
+    }
+
+    private func guardStepper(_ label: String, _ value: String, value binding: Binding<Int>, in range: ClosedRange<Int>, step: Int = 1) -> some View {
+        Stepper(value: binding, in: range, step: step) {
+            LabeledContent(label) {
+                Text(value).monospacedDigit()
+            }
+        }
     }
 
     @ViewBuilder

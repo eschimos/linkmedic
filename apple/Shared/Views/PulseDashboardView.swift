@@ -40,34 +40,29 @@ struct PulseDashboardView: View {
         ScrollView {
             VStack(spacing: 16) {
                 if store.isSyncStale {
-                    HStack(spacing: 8) {
+                    HStack(spacing: 12) {
                         Image(systemName: "clock.badge.exclamationmark")
                             .foregroundStyle(TelemetryTheme.signalBackup)
-                        Text("Live daemon sync pending — showing last reading.")
-                            .font(.caption)
+                            .accessibilityHidden(true)
+                        Text("Waiting for the daemon. This is the last reading.")
+                            .font(.footnote)
                             .foregroundStyle(TelemetryTheme.textSecondary)
-                        Spacer()
+                        Spacer(minLength: 0)
                         Button("Sync") {
                             Task { _ = await store.syncFromLiveDaemon() }
                         }
-                        .font(.caption.weight(.semibold))
+                        .font(.subheadline.weight(.semibold))
+                        .frame(minWidth: 44, minHeight: 44)
                     }
-                    .padding(12)
-                    .background(TelemetryTheme.surface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 10, style: .continuous)
-                            .strokeBorder(TelemetryTheme.signalBackup.opacity(0.45), lineWidth: 1)
-                    )
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 4)
+                    .background(TelemetryTheme.signalBackup.opacity(0.12), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 }
 
                 if store.isSimulatedData {
-                    Label("SIMULATED SAMPLE — Not your connection. Switch to Live Daemon under Hardware to see real readings.", systemImage: "exclamationmark.triangle.fill")
-                        .font(.footnote.weight(.bold))
-                        .foregroundStyle(.black)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(12)
-                        .background(.orange, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    SampleDataNotice(detail: "Not your connection. Turn off the simulator under Hardware to see real readings.")
+                        .padding(16)
+                        .background(TelemetryTheme.signalBackup.opacity(0.12), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 }
 
                 heroPulseCard
@@ -83,12 +78,19 @@ struct PulseDashboardView: View {
         }
         .background(TelemetryTheme.ground)
         .navigationTitle("LinkMedic")
+        .sensoryFeedback(trigger: store.state) { _, new in
+            switch new {
+            case .healthy, .cooldownLocked: .success
+            case .silentFreeze, .circuitOpen: .error
+            case .degraded, .cyclingPlug, .recovering: .warning
+            }
+        }
         .confirmationDialog(
-            "Power-Cycle Modem Smart Plug?",
+            "Power-cycle the modem?",
             isPresented: $showCycleConfirm,
             titleVisibility: .visible
         ) {
-            Button("Cycle \(store.profile.plugDriver.displayName) (\(store.profile.hysteresis.plugOffSeconds)s OFF)", role: .destructive) {
+            Button("Turn off for \(store.profile.hysteresis.plugOffSeconds) seconds", role: .destructive) {
                 Task {
                     do {
                         try await store.performGuardedCycle(confirm: true, reason: "Operator manual cycle from LinkMedic app")
@@ -100,9 +102,9 @@ struct PulseDashboardView: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("\(store.profile.dryRun ? "[DRY-RUN MODE] No real relay will switch. " : "")Cuts power to \(store.profile.isp.modemModel) for \(store.profile.hysteresis.plugOffSeconds)s so your gateway fails over to \(store.profile.isp.backupLabel) immediately.")
+            Text("\(store.profile.dryRun ? "Dry run: no real relay will switch. " : "")\(store.profile.plugDriver.displayName) cuts power to \(store.profile.isp.modemModel), and your gateway fails over to \(store.profile.isp.backupLabel).")
         }
-        .alert("Safety Guard Active", isPresented: $showCycleAlert) {
+        .alert("Safety guard active", isPresented: $showCycleAlert) {
             Button("OK", role: .cancel) {}
         } message: {
             Text(cycleAlertMessage ?? "")
@@ -110,27 +112,34 @@ struct PulseDashboardView: View {
     }
 
     private var heroPulseCard: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        InstrumentPanel(border: store.state == .healthy ? TelemetryTheme.hairline : accentColor) {
+            heroPulse
+        }
+    }
+
+    private var heroPulse: some View {
+        VStack(alignment: .leading, spacing: 16) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("\(store.profile.siteName)\(store.isSimulatedData ? " · Simulator" : "")")
-                        .font(.caption.weight(.semibold))
+                        .font(.subheadline)
                         .foregroundStyle(TelemetryTheme.textSecondary)
                     Text(store.state.displayTitle)
                         .font(.title2.weight(.bold))
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                Spacer()
+                Spacer(minLength: 12)
                 Image(systemName: TelemetryTheme.symbol(for: store.state))
                     .font(.title2.weight(.semibold))
                     .foregroundStyle(accentColor)
-                    .padding(10)
+                    .frame(width: 48, height: 48)
                     .background(accentColor.opacity(0.12), in: Circle())
                     .accessibilityHidden(true)
             }
 
             // Live Dual-WAN Heartbeat Waveform
             TelemetryWaveformView(samples: store.samples, state: store.state)
-                .frame(height: 68)
+                .frame(height: 72)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(waveformAccessibilitySummary)
 
@@ -141,34 +150,26 @@ struct PulseDashboardView: View {
 
             Divider()
 
-            HStack(spacing: 16) {
+            HStack(alignment: .top, spacing: 16) {
                 metricCell(
-                    label: "Active Route",
+                    label: "Active route",
                     value: activeRouteValue,
                     tint: activeRouteTint
                 )
-                Spacer()
                 metricCell(
-                    label: store.snapshot.activeWAN == "backup" ? "Via \(store.profile.isp.backupLabel)" : "TCP/TLS Probes",
+                    label: store.snapshot.activeWAN == "backup" ? "Via \(store.profile.isp.backupLabel)" : "Probes passed",
                     value: "\(passedEndpointCount)/\(store.snapshot.endpoints.count)",
                     tint: passedEndpointCount > 0
                         ? (store.snapshot.activeWAN == "backup" ? TelemetryTheme.signalBackup : TelemetryTheme.signalOK)
                         : TelemetryTheme.signalFreeze
                 )
-                Spacer()
                 metricCell(
-                    label: "24h Cycles",
+                    label: "Cycles in 24h",
                     value: "\(store.cyclesInLast24h)/\(store.profile.hysteresis.maxCyclesPer24h)",
                     tint: .primary
                 )
             }
         }
-        .padding(18)
-        .background(TelemetryTheme.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .strokeBorder(store.state == .healthy ? TelemetryTheme.hairline : accentColor, lineWidth: 1)
-        )
     }
 
     private var waveformAccessibilitySummary: String {
@@ -182,32 +183,35 @@ struct PulseDashboardView: View {
     }
 
     private func metricCell(label: String, value: String, tint: Color) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: 4) {
             Text(label)
-                .font(.caption2)
+                .font(.footnote)
                 .foregroundStyle(TelemetryTheme.textSecondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
             Text(value)
-                .font(.subheadline.weight(.bold).monospacedDigit())
+                .font(.headline.monospacedDigit())
                 .foregroundStyle(tint)
                 .fixedSize(horizontal: false, vertical: true)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
     }
 
     private var dualWANMatrix: some View {
         InstrumentPanel {
-            VStack(alignment: .leading, spacing: 12) {
-                HStack {
-                    Text("Independent WAN Verification")
+            VStack(alignment: .leading, spacing: 16) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text("Connections")
                         .font(.headline)
                     Spacer()
                     if store.snapshot.isSilentFreeze {
-                        Text("Link UP · TCP Dead")
-                            .font(.caption.weight(.bold))
+                        Text("Link up, no traffic")
+                            .font(.footnote.weight(.semibold))
                             .foregroundStyle(TelemetryTheme.signalFreeze)
                     } else if isRecoveringOnBackup {
-                        Text("Modem Booting")
-                            .font(.caption.weight(.bold))
+                        Text("Modem booting")
+                            .font(.footnote.weight(.semibold))
                             .foregroundStyle(TelemetryTheme.signalBackup)
                     }
                 }
@@ -217,7 +221,7 @@ struct PulseDashboardView: View {
                         primaryRailCard
                         backupRailCard
                     }
-                    VStack(spacing: 10) {
+                    VStack(spacing: 12) {
                         primaryRailCard
                         backupRailCard
                     }
@@ -226,9 +230,9 @@ struct PulseDashboardView: View {
                 Divider()
 
                 // Individual TCP+TLS endpoint probe rows
-                VStack(spacing: 8) {
+                VStack(spacing: 12) {
                     ForEach(store.snapshot.endpoints) { ep in
-                        HStack {
+                        HStack(spacing: 8) {
                             Circle()
                                 .fill(ep.ok ? (store.snapshot.activeWAN == "backup" ? TelemetryTheme.signalBackup : TelemetryTheme.signalOK) : TelemetryTheme.signalFreeze)
                                 .frame(width: 8, height: 8)
@@ -238,13 +242,13 @@ struct PulseDashboardView: View {
                             Spacer()
                             if ep.ok {
                                 Text(store.snapshot.activeWAN == "backup"
-                                    ? "TLS OK · via \(store.profile.isp.backupLabel) · \(ep.latencyMS) ms"
+                                    ? "\(store.profile.isp.backupLabel) · \(ep.latencyMS) ms"
                                     : "TLS OK · \(ep.latencyMS) ms")
-                                    .font(.caption.weight(.semibold).monospacedDigit())
+                                    .font(.subheadline.monospacedDigit())
                                     .foregroundStyle(store.snapshot.activeWAN == "backup" ? TelemetryTheme.signalBackup : TelemetryTheme.signalOK)
                             } else {
                                 Text(ep.error ?? "Timeout")
-                                    .font(.caption.weight(.semibold))
+                                    .font(.subheadline)
                                     .foregroundStyle(TelemetryTheme.signalFreeze)
                             }
                         }
@@ -261,13 +265,13 @@ struct PulseDashboardView: View {
         } else if store.snapshot.tcpHealthy {
             "TCP \(store.snapshot.avgLatencyMS) ms"
         } else {
-            "TCP Black-Hole"
+            "No TCP traffic"
         }
         return wanRailCard(
-            title: "\(store.profile.isp.provider) (\(store.profile.isp.primaryIface))",
-            subtitle: store.profile.isp.modemModel,
-            carrierText: store.snapshot.primaryCarrierUp ? "Carrier UP" : "Carrier DOWN",
-            dnsText: isRecoveringOnBackup ? "Power cycled" : (store.snapshot.primaryDNSOK ? "DNS \(store.snapshot.primaryDNSMS) ms" : "DNS Fail"),
+            title: store.profile.isp.provider,
+            subtitle: "\(store.profile.isp.primaryIface) · \(store.profile.isp.modemModel)",
+            carrierText: store.snapshot.primaryCarrierUp ? "Carrier up" : "Carrier down",
+            dnsText: isRecoveringOnBackup ? "Power cycled" : (store.snapshot.primaryDNSOK ? "DNS \(store.snapshot.primaryDNSMS) ms" : "DNS failed"),
             tcpText: tcpLabel,
             isHealthy: store.snapshot.tcpHealthy && store.snapshot.activeWAN == "primary",
             isSilentFreeze: store.snapshot.isSilentFreeze && !isRecoveringOnBackup
@@ -276,11 +280,11 @@ struct PulseDashboardView: View {
 
     private var backupRailCard: some View {
         wanRailCard(
-            title: "\(store.profile.isp.backupLabel) (\(store.profile.isp.backupIface))",
-            subtitle: store.snapshot.activeWAN == "backup" ? "Carrying Traffic" : "Hot Standby",
-            carrierText: store.snapshot.backupHealthy ? "Link Ready" : "Offline",
+            title: store.profile.isp.backupLabel,
+            subtitle: "\(store.profile.isp.backupIface) · " + (store.snapshot.activeWAN == "backup" ? "Carrying traffic" : "Hot standby"),
+            carrierText: store.snapshot.backupHealthy ? "Link ready" : "Offline",
             dnsText: "Latency \(store.snapshot.backupLatencyMS) ms",
-            tcpText: store.snapshot.activeWAN == "backup" ? "Active Failover" : "Standby OK",
+            tcpText: store.snapshot.activeWAN == "backup" ? "Failover active" : "Ready",
             isHealthy: store.snapshot.backupHealthy && store.snapshot.activeWAN != "backup",
             isSilentFreeze: false
         )
@@ -296,41 +300,43 @@ struct PulseDashboardView: View {
         isSilentFreeze: Bool
     ) -> some View {
         let tint: Color = isSilentFreeze ? TelemetryTheme.signalFreeze : (isHealthy ? TelemetryTheme.signalOK : TelemetryTheme.signalBackup)
-        return VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                Text(title)
-                    .font(.subheadline.weight(.semibold))
-                Spacer()
-                Circle().fill(tint).frame(width: 9, height: 9).accessibilityHidden(true)
+        return VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 8) {
+                    Text(title)
+                        .font(.subheadline.weight(.semibold))
+                    Spacer(minLength: 0)
+                    Circle().fill(tint).frame(width: 8, height: 8).accessibilityHidden(true)
+                }
+                Text(subtitle)
+                    .font(.footnote)
+                    .foregroundStyle(TelemetryTheme.textSecondary)
+                    .truncationMode(.middle)
             }
-            Text(subtitle)
-                .font(.caption)
-                .foregroundStyle(TelemetryTheme.textSecondary)
-            VStack(alignment: .leading, spacing: 3) {
-                Text(carrierText).font(.caption2.monospacedDigit()).foregroundStyle(TelemetryTheme.textSecondary)
-                Text(dnsText).font(.caption2.monospacedDigit()).foregroundStyle(TelemetryTheme.textSecondary)
-                Text(tcpText).font(.caption.weight(.semibold).monospacedDigit()).foregroundStyle(tint)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(carrierText).foregroundStyle(TelemetryTheme.textSecondary)
+                Text(dnsText).foregroundStyle(TelemetryTheme.textSecondary)
+                Text(tcpText).fontWeight(.semibold).foregroundStyle(tint)
             }
+            .font(.footnote.monospacedDigit())
         }
+        .lineLimit(1)
+        .minimumScaleFactor(0.85)
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(TelemetryTheme.inset, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .strokeBorder(tint.opacity(0.35), lineWidth: 1)
-        )
+        .background(TelemetryTheme.inset, in: RoundedRectangle(cornerRadius: TelemetryRadius.inner, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 
     private var guardedRelayCard: some View {
         InstrumentPanel {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 16) {
                 HStack(alignment: .center) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Guarded Smart-Plug Relay")
+                        Text("Auto-cycle \(store.profile.armed ? "armed" : "off")")
                             .font(.headline)
-                        Text("\(store.profile.plugName) · \(store.profile.dryRun ? "Dry-Run Safe" : "Live")")
-                            .font(.caption)
+                        Text("\(store.profile.plugName) · \(store.profile.dryRun ? "Dry run" : "Live")")
+                            .font(.subheadline)
                             .foregroundStyle(TelemetryTheme.textSecondary)
                     }
                     Spacer()
@@ -346,39 +352,30 @@ struct PulseDashboardView: View {
                     .accessibilityLabel("Auto-cycle")
                 }
 
-                HStack(spacing: 6) {
-                    Text("Auto-cycle:")
-                        .font(.caption)
-                        .foregroundStyle(TelemetryTheme.textSecondary)
-                    Text(store.profile.armed ? "Armed" : "Disarmed")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(store.profile.armed ? TelemetryTheme.signalCobalt : TelemetryTheme.textSecondary)
-                }
-
-                HStack(spacing: 12) {
+                HStack(spacing: 8) {
                     safetyBadge(title: "Threshold", value: "\(store.profile.hysteresis.stuckThreshold) fails")
-                    safetyBadge(title: "Hold-Down", value: "\(store.profile.hysteresis.backupHoldDownMins) min")
+                    safetyBadge(title: "Hold-down", value: "\(store.profile.hysteresis.backupHoldDownMins) min")
                     safetyBadge(title: "Cooldown", value: "\(store.profile.hysteresis.cycleCooldownMins) min")
                 }
 
                 Button {
                     showCycleConfirm = true
                 } label: {
-                    HStack {
+                    HStack(spacing: 8) {
                         if store.isActionPending {
                             ProgressView()
                                 .controlSize(.small)
                         } else {
                             Image(systemName: "power.circle.fill")
                         }
-                        Text(store.isActionPending ? "Sending Cycle Command..." : "Manual Guarded Power Cycle")
+                        Text(store.isActionPending ? "Sending…" : "Power-Cycle Modem")
                             .fontWeight(.semibold)
                     }
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 12)
                 }
                 .disabled(store.isActionPending)
                 .buttonStyle(.borderedProminent)
+                .controlSize(.large)
                 .tint(TelemetryTheme.actionFill)
             }
         }
@@ -387,69 +384,58 @@ struct PulseDashboardView: View {
     private func safetyBadge(title: String, value: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title)
-                .font(.caption2)
+                .font(.footnote)
                 .foregroundStyle(TelemetryTheme.textSecondary)
             Text(value)
-                .font(.caption.weight(.bold).monospacedDigit())
+                .font(.subheadline.weight(.semibold).monospacedDigit())
         }
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(10)
-        .background(TelemetryTheme.inset, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .padding(12)
+        .background(TelemetryTheme.inset, in: RoundedRectangle(cornerRadius: TelemetryRadius.inner, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 
     private var simulatorTray: some View {
         InstrumentPanel {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack {
-                    Text("Offline Hardware Simulator")
-                        .font(.subheadline.weight(.semibold))
-                    Spacer()
-                    Text("Zero real plug calls")
-                        .font(.caption)
-                        .foregroundStyle(TelemetryTheme.signalOK)
+            VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Simulator")
+                        .font(.headline)
+                    Text("Rehearse a silent freeze, the failover and the recovery. No real plug is called.")
+                        .font(.subheadline)
+                        .foregroundStyle(TelemetryTheme.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                Text("Rehearse a silent bridge-mode freeze, backup failover, and guarded smart-plug recovery safely offline.")
-                    .font(.caption)
-                    .foregroundStyle(TelemetryTheme.textSecondary)
 
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 8) {
-                        simulatorButtons
-                    }
-                    VStack(alignment: .leading, spacing: 8) {
-                        simulatorButtons
-                    }
+                HStack(spacing: 8) {
+                    simulatorButtons
                 }
-                .controlSize(.regular)
+                .buttonStyle(.bordered)
+                .controlSize(.large)
             }
         }
     }
 
     @ViewBuilder
     private var simulatorButtons: some View {
-        Button("Inject Freeze") {
-            withAnimation(.snappy) {
-                store.triggerSilentFreezeDemoStep()
-            }
-        }
-        .buttonStyle(.bordered)
-        .tint(TelemetryTheme.signalFreeze)
+        simulatorButton("Freeze") { store.triggerSilentFreezeDemoStep() }
+            .tint(TelemetryTheme.signalFreeze)
+        simulatorButton("Recover") { store.completeRecoveryDemo() }
+            .tint(TelemetryTheme.signalOK)
+        simulatorButton("Reset") { store.resetToHealthy() }
+    }
 
-        Button("Complete Recovery") {
-            withAnimation(.snappy) {
-                store.completeRecoveryDemo()
-            }
+    private func simulatorButton(_ title: String, action: @escaping () -> Void) -> some View {
+        Button {
+            withAnimation(.snappy, action)
+        } label: {
+            Text(title)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .frame(maxWidth: .infinity)
         }
-        .buttonStyle(.bordered)
-        .tint(TelemetryTheme.signalOK)
-
-        Button("Reset") {
-            withAnimation(.snappy) {
-                store.resetToHealthy()
-            }
-        }
-        .buttonStyle(.bordered)
     }
 }
 

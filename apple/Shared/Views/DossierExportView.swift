@@ -41,6 +41,7 @@ struct DossierExportView: View {
         }
         .background(TelemetryTheme.ground)
         .navigationTitle("ISP Dossier")
+        .sensoryFeedback(.error, trigger: pdfError) { $1 != nil }
         .task(id: dossierTaskKey) {
             generatePDF()
         }
@@ -48,37 +49,33 @@ struct DossierExportView: View {
 
     private var summaryCard: some View {
         InstrumentPanel {
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 16) {
                 if store.isSimulatedData {
-                    Label("SIMULATED SAMPLE — Not live ISP evidence", systemImage: "exclamationmark.triangle.fill")
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(TelemetryTheme.signalBackup)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 6)
-                        .background(TelemetryTheme.signalBackup.opacity(0.12), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    SampleDataNotice(detail: "This is not evidence for your provider.")
+                        .padding(12)
+                        .background(TelemetryTheme.signalBackup.opacity(0.12), in: RoundedRectangle(cornerRadius: TelemetryRadius.inner, style: .continuous))
                 }
 
-                HStack(alignment: .top) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("ISP Escalation & Refund Dossier")
+                HStack(alignment: .firstTextBaseline, spacing: 12) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Estimated credit")
                             .font(.headline)
-                        Text("\(dossier.isp.provider) · \(dossier.isp.modemModel) · \(dossier.isp.modemMAC)")
-                            .font(.caption.monospacedDigit())
+                        Text("\(dossier.isp.provider) · \(dossier.isp.modemModel)")
+                            .font(.subheadline)
                             .foregroundStyle(TelemetryTheme.textSecondary)
                     }
-                    Spacer()
+                    Spacer(minLength: 0)
                     Text(String(format: "€%.2f", dossier.estimatedCreditEUR))
-                        .font(.title3.weight(.bold).monospacedDigit())
+                        .font(.title2.weight(.bold).monospacedDigit())
                         .foregroundStyle(TelemetryTheme.signalOK)
                 }
 
                 Text(dossier.executiveSummary)
                     .font(.subheadline)
+                    .foregroundStyle(TelemetryTheme.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
 
-                Divider()
-
-                HStack(spacing: 10) {
+                HStack(spacing: 12) {
                     if let pdfURL = exportedPDFURL {
                         ShareLink(item: pdfURL) {
                             Label("Share PDF", systemImage: "square.and.arrow.up")
@@ -108,10 +105,12 @@ struct DossierExportView: View {
                     .buttonStyle(.bordered)
                     .help("Refresh PDF")
                 }
+                .fontWeight(.semibold)
+                .controlSize(.large)
 
                 if let pdfError {
                     Text(pdfError)
-                        .font(.caption)
+                        .font(.footnote)
                         .foregroundStyle(TelemetryTheme.signalFreeze)
                 }
             }
@@ -122,20 +121,12 @@ struct DossierExportView: View {
     private var previewCard: some View {
         if let pdfURL = exportedPDFURL {
             InstrumentPanel {
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack {
-                        Text("Rendered A4 PDF Preview")
-                            .font(.subheadline.weight(.semibold))
-                        Spacer()
-                        Text(pdfURL.lastPathComponent)
-                            .font(.caption2.monospacedDigit())
-                            .foregroundStyle(TelemetryTheme.textSecondary)
-                            .lineLimit(1)
-                            .truncationMode(.middle)
-                    }
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Preview")
+                        .font(.headline)
                     PlatformPDFPreview(url: pdfURL)
                         .frame(height: 520)
-                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .clipShape(RoundedRectangle(cornerRadius: TelemetryRadius.inner, style: .continuous))
                 }
             }
         }

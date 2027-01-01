@@ -115,20 +115,52 @@ enum TelemetryTheme {
     }
 }
 
-struct InstrumentPanel<Content: View>: View {
-    let content: Content
+/// Concentric corner radii: an inner tile sits 16 pt inside its panel.
+enum TelemetryRadius {
+    static let panel: CGFloat = 24
+    static let inner: CGFloat = 12
+}
 
-    init(@ViewBuilder content: () -> Content) {
+struct InstrumentPanel<Content: View>: View {
+    private let border: Color
+    private let content: Content
+
+    init(border: Color = TelemetryTheme.hairline, @ViewBuilder content: () -> Content) {
+        self.border = border
         self.content = content()
     }
 
     var body: some View {
         content
             .padding(16)
-            .background(TelemetryTheme.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .background(TelemetryTheme.surface, in: RoundedRectangle(cornerRadius: TelemetryRadius.panel, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .strokeBorder(TelemetryTheme.hairline, lineWidth: 1)
+                RoundedRectangle(cornerRadius: TelemetryRadius.panel, style: .continuous)
+                    .strokeBorder(border, lineWidth: 0.5)
             )
+    }
+}
+
+/// Says that the readings on screen are samples. The same on every tab.
+struct SampleDataNotice: View {
+    let detail: String
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Image(systemName: "testtube.2")
+                .foregroundStyle(TelemetryTheme.signalBackup)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Simulated sample")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(TelemetryTheme.signalBackup)
+                Text(detail)
+                    .font(.footnote)
+                    .foregroundStyle(TelemetryTheme.textSecondary)
+            }
+            .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
     }
 }
